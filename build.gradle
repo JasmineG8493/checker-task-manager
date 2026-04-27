@@ -7,6 +7,17 @@ repositories {
     mavenCentral()
 }
 
+dependencies {
+    implementation 'org.checkerframework:checker-qual:3.42.0'
+    annotationProcessor 'org.checkerframework:checker:3.42.0'
+}
+
 application {
     mainClass = 'taskmanager.Main'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs += [
+        '-processor', 'org.checkerframework.checker.nullness.NullnessChecker'
+    ]
 }
