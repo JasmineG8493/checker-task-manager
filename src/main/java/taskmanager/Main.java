@@ -15,9 +15,13 @@ public class Main {
         Task found = manager.findTask("Meeting");
 
         System.out.println("User: " + user.getName());
-        System.out.println("Found task: " + found.getTitle());
-        System.out.println("Description: " + found.getDescription());
 
-        repository.save(found);
+        if (found != null) {
+            System.out.println("Found task: " + found.getTitle());
+            System.out.println("Description: " + found.getDescription());
+            repository.save(found);
+        } else {
+            System.out.println("Task not found.");
+        }
     }
 }

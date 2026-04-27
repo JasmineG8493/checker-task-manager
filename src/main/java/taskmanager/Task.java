@@ -1,11 +1,12 @@
 package taskmanager;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 public class Task {
     private String title;
-    private String description;
+    private @Nullable String description;
     private boolean completed;
 
-    public Task(String title, String description) {
+    public Task(String title, @Nullable String description) {
         this.title = title;
         this.description = description;
         this.completed = false;
@@ -15,7 +16,7 @@ public class Task {
         return title;
     }
 
-    public String getDescription() {
+    public @Nullable String getDescription() {
         return description;
     }
 

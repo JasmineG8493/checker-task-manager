@@ -2,6 +2,7 @@ package taskmanager;
 
 import java.util.ArrayList;
 import java.util.List;
+import org.checkerframework.checker.nullness.qual.Nullable;
 
 public class TaskManager {
     private List<Task> tasks = new ArrayList<>();
@@ -10,7 +11,7 @@ public class TaskManager {
         tasks.add(task);
     }
 
-    public Task findTask(String title) {
+    public @Nullable Task findTask(String title) {
         for (Task task : tasks) {
             if (task.getTitle().equals(title)) {
                 return task;
